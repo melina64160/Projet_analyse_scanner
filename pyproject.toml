@@ -1,0 +1,37 @@
+[project]
+name = "projet-analyse-scanner"
+version = "0.1.0"
+description = "Analyse du phénotype tumoral visible au scanner (Longitudinal-CT)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Données et calcul
+    "numpy",
+    "pandas",
+    "scipy",
+    # Imagerie médicale (NIfTI)
+    "nibabel",
+    "SimpleITK",
+    "pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics.git",  # la version PyPI 3.1.0 ne compile pas en 3.12
+    # Machine learning et explicabilité
+    "scikit-learn",
+    "torch",
+    "shap",
+    # Visualisation et notebooks
+    "matplotlib",
+    "seaborn",
+    "ipykernel",
+    "ipywidgets",
+    "jupyterlab",
+    "tqdm",
+    # Données
+    "huggingface_hub",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

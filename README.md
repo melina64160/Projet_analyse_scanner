@@ -1,23 +1,16 @@
 # Projet fil rouge : Analyse du phénotype tumoral visible au scanner
 ## Environnement
 
-Les dépendances sont gérées avec [uv](https://docs.astral.sh/uv/) (`pyproject.toml` et `uv.lock`).
-
-1. Installer uv (une seule fois) :
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-
-2. Créer l'environnement (depuis la racine du projet) :
+Les dépendances sont gérées avec [uv](https://docs.astral.sh/uv/). Créer l'environnement (depuis la racine du projet) :
    - Pour CPU: `uv sync --extra cpu`
    - pour GPU nvidia: `uv sync --extra cuda`
-
-PyRadiomics est installé depuis GitHub, car la version publiée sur PyPI ne s'installe pas avec Python 3.12.
 
 ## Données
 
 Les données (51 Go) ne sont pas versionnées. Elles sont stockées dans `~/data/mydatalocal/`, seul dossier de `~/data` accessible en écriture sur la VM IFB. Pour les récupérer :
 
 1. Télécharger le dataset, **depuis la racine du projet** (la commande `hf` est fournie par l'environnement uv) :
-   uv run hf download linghs007/Longitudinal-CT --repo-type dataset --local-dir ~/data/mydatalocal/Longitudinal-CT
+   `uv run hf download linghs007/Longitudinal-CT --repo-type dataset --local-dir ~/data/mydatalocal/Longitudinal-CT`
 
 2. Décompresser les archives (avec Python, car `unzip` n'est pas installé sur la VM IFB ; les patients déjà décompressés sont ignorés) :
 

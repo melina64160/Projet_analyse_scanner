@@ -23,26 +23,23 @@ class Lesion:
     id_patient: str
     type: str
     use_for_challenge: bool
-@dataclass
-class LesionBL(Lesion):
     cog:tuple[float, float, float]
-    cog_propagated: tuple[float, float, float] | None # certaine lésions n'ont pas de cog_propagated
     img_id: int
     volume: float
+
+@dataclass
+class LesionBL(Lesion):
+    cog_propagated: tuple[float, float, float] | None # certaine lésions n'ont pas de cog_propagated
     target: bool
 @dataclass
 class LesionFU(Lesion):
-    cog:tuple[float, float, float]
     cog_backpropagated: tuple[float, float, float] | None # Renseigné uniquement dans le cas NEWLYAPPEARING, pour les autres cas il est None
-    img_id: int
-    volume: float
     linking_unclear: bool # Les ID 38db3aed92 et 8fc4c7ab44 n'ont pas de colonne linking_unclear, donc on met True par défaut pour ces patients (Hypothese).
 @dataclass
 class LesionEvolution:
     topology_class: TopologyClass
     BL: list[LesionBL] | None # Dans le cas MERGING, il peut y avoir plusieurs lésions BL qui fusionnent en une seule lésion FU, donc on utilise une liste de LesionBL.
     FU: list[LesionFU] | None
-    # Informations de correspondance entre les deux temps
 
 
 @dataclass
@@ -50,6 +47,19 @@ class Patient:
     id: str
     split: Split | None # Obligé de mettre «| None» car la methode "get" du dictionnaire peut renvoyer None, sinon cela crée une erreur de type.
     evolutions: List[LesionEvolution]
+    def get_bl(self) -> List[LesionBL]:
+        bl_lesions = []
+        for evolution in self.evolutions:
+            if evolution.BL is not None:
+                bl_lesions.extend(evolution.BL)
+        return bl_lesions
+    def get_fu(self) -> List[LesionFU]:
+        fu_lesions = []
+        for evolution in self.evolutions:
+            if evolution.FU is not None:
+                fu_lesions.extend(evolution.FU)
+        return fu_lesions
+
 def parse_cog(cog_str: str) -> tuple[float, float, float]:
     """
     Transforme une chaîne de caractères "x y z" en un tuple (x, y, z) de flottants.
@@ -61,7 +71,7 @@ def parse_cog(cog_str: str) -> tuple[float, float, float]:
         raise ValueError(f"Un centre de gravité doit contenir exactement 3 coordonnées, mais {len(coords)} ont été fournies: {cog_str}")
     return coords[0], coords[1], coords[2]
 
-def load_patient(directory: str, split_json_path: str) -> list[Patient]:
+def load_patients(directory: str, split_json_path: str) -> list[Patient]:
     """
     Charge tout les patients du jeu de donné à partir du dossier data/patients_unzip/ contenant tout les dossier nommée <id_patient>.
     """
@@ -226,7 +236,7 @@ def save_patients(patients, file_path):
         pckl.dump(patients, f)
 
 if __name__ == "__main__":
-    patients = load_patient("./data/Patient_unzip", "./data/data_split.json")
+    patients = load_patients("./data/Patient_unzip", "./data/data_split.json")
     unique_topology_classes = set()
     for patient in patients:
         for evolution in patient.evolutions:

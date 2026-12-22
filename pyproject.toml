@@ -26,6 +26,7 @@ dependencies = [
     "tqdm",
     # Données
     "huggingface_hub",
+    "xgboost>=3.4.1",
 ]
 
 [[tool.uv.index]]

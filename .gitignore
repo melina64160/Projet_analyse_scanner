@@ -1,4 +1,8 @@
-data
+data/*
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+
+# Pour le tutoriel destiné a l'installation du Dataset:
+!data/here the patients folder containing zipfiles.info
+!data/unzip.py

@@ -3,7 +3,7 @@ name = "projet-analyse-scanner"
 version = "0.1.0"
 description = "Analyse du phénotype tumoral visible au scanner (Longitudinal-CT)"
 readme = "README.md"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     # Données et calcul
     "numpy",
@@ -12,10 +12,9 @@ dependencies = [
     # Imagerie médicale (NIfTI)
     "nibabel",
     "SimpleITK",
-    "pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics.git",  # la version PyPI 3.1.0 ne compile pas en 3.12
+    "pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics.git",  
     # Machine learning et explicabilité
     "scikit-learn",
-    "torch",
     "shap",
     # Visualisation et notebooks
     "matplotlib",
@@ -26,7 +25,40 @@ dependencies = [
     "tqdm",
     # Données
     "huggingface_hub",
-    "xgboost>=3.4.1",
+    "tensorboard>=2.22.0",
+]
+
+
+
+# Sources pour torch et torchvision selon cpu ou gpu
+# doc : https://docs.astral.sh/uv/guides/integration/pytorch/#configuring-accelerators-with-environment-markers, (j'ai remplacé 'cu130' de la doc par 'cuda').
+
+[project.optional-dependencies]
+cpu = [
+    "torch",
+    "torchvision",
+]
+cuda = [
+    "torch",
+    "torchvision",
+]
+
+[tool.uv]
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "cuda" },
+    ],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "cuda" },
+]
+torchvision = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "cuda" },
 ]
 
 [[tool.uv.index]]
@@ -34,5 +66,7 @@ name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

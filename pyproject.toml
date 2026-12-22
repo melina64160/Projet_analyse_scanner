@@ -12,7 +12,7 @@ dependencies = [
     # Imagerie médicale (NIfTI)
     "nibabel",
     "SimpleITK",
-    "pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics.git",  
+    "pyradiomics @ git+https://github.com/AIM-Harvard/pyradiomics.git",
     # Machine learning et explicabilité
     "scikit-learn",
     "shap",
@@ -26,6 +26,7 @@ dependencies = [
     # Données
     "huggingface_hub",
     "tensorboard>=2.22.0",
+    "xgboost>=3.5.0",
 ]
 
 
